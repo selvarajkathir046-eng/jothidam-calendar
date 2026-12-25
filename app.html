@@ -824,14 +824,16 @@ function sayTTS(P,v){return new Promise(res=>{let ok=false;try{speechSynthesis.c
   setTimeout(()=>{if(!ok){try{speechSynthesis.cancel()}catch(e){}res(false)}},3500)})}
 let SAYEL=null;const SIL="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 function sayUnlock(){try{if(!SAYEL){SAYEL=new Audio();SAYEL.preload="auto"}SAYEL.src=SIL;const q=SAYEL.play();if(q&&q.catch)q.catch(()=>{})}catch(e){}}
-function sayNet(P){return new Promise(res=>{let i=0,st=false;const a=SAYEL||(SAYEL=new Audio());SAYA=a;const next=()=>{if(!SAYING)return;if(i>=P.length)return sayBtn(false);a.src="https://translate.google.com/translate_tts?ie=UTF-8&tl=ta&client=tw-ob&q="+encodeURIComponent(P[i++]);a.onended=next;
-  a.onplaying=()=>{if(!st){st=true;res(true)}};a.onerror=()=>{if(!st)res(false);else sayStop()};const q=a.play();if(q&&q.catch)q.catch(()=>{if(!st)res(false)})};next();setTimeout(()=>{if(!st)res(false)},8000)})}
-async function sayGo(){if(SAYING)return sayStop();const r=BY[cur];if(!r)return;sayUnlock();$("#sayH").classList.add("hide");const P=sayParts(sayText(r));sayBtn(true);
+let SAYDG={};function noRef(){try{if(!document.querySelector('meta[name="referrer"]')){const m=document.createElement("meta");m.name="referrer";m.content="no-referrer";document.head.appendChild(m)}}catch(e){}}
+function sayNet(P){noRef();return new Promise(res=>{let i=0,st=false;const a=SAYEL||(SAYEL=new Audio());SAYA=a;const next=()=>{if(!SAYING)return;if(i>=P.length)return sayBtn(false);a.src="https://translate.google.com/translate_tts?ie=UTF-8&tl=ta&client=tw-ob&q="+encodeURIComponent(P[i++]);a.onended=next;
+  a.onplaying=()=>{if(!st){st=true;res(true)}};a.onerror=()=>{SAYDG.net="பிழை "+((a.error&&a.error.code)||"?");if(!st)res(false);else sayStop()};const q=a.play();if(q&&q.catch)q.catch(e=>{SAYDG.net=SAYDG.net||("இயக்க மறுப்பு: "+((e&&e.name)||"?"));if(!st)res(false)})};next();setTimeout(()=>{if(!st){SAYDG.net=SAYDG.net||"பதில் இல்லை";res(false)}},8000)})}
+async function sayGo(){if(SAYING)return sayStop();const r=BY[cur];if(!r)return;sayUnlock();$("#sayH").classList.add("hide");const P=sayParts(sayText(r));sayBtn(true);SAYDG={tts:window.speechSynthesis?"உள்ளது":"இந்த ஆப்பில் இல்லை",net:navigator.onLine===false?"இணையம் இல்லை":""};
   if(window.speechSynthesis&&window.SpeechSynthesisUtterance){let v=taVoice();if(!v){await new Promise(res=>{try{speechSynthesis.onvoiceschanged=res}catch(e){}setTimeout(res,1200)});v=taVoice()}
-    if(await sayTTS(P,v))return}
+    SAYDG.tts=v?"குரல் உள்ளது, ஆனால் பேசவில்லை":"தமிழ்க் குரல் இல்லை";if(await sayTTS(P,v))return}
   try{if(navigator.onLine!==false&&await sayNet(P))return}catch(e){}
   sayStop();sayHelp()}
-function sayHelp(){const h=$("#sayH");h.innerHTML=`<button class="sayx" aria-label="மூடு">✕</button><b>🔇 இந்த போனில் தமிழ்க் குரல் கிடைக்கவில்லை</b><ol><li>போன் <b>Settings</b> திறக்கவும் → தேடலில் <b>"Text-to-speech"</b> என்று தட்டச்சு செய்யவும்.</li><li><b>Preferred engine</b> → <b>Speech Services by Google</b> தேர்வு செய்யவும்.</li><li>அதன் ⚙ → <b>Install voice data</b> → <b>தமிழ் (இந்தியா)</b> → பதிவிறக்கவும்.</li><li>ஆப்பை மூடித் திறந்து மீண்டும் 🔊 தொடவும்.</li></ol><p class="sm">தமிழ்க் குரல் நிறுவியபின் இணையம் இல்லாமலும் படிக்கும்.</p>`;h.classList.remove("hide");h.querySelector(".sayx").onclick=()=>h.classList.add("hide")}
+function sayHelp(){const h=$("#sayH");h.innerHTML=`<button class="sayx" aria-label="மூடு">✕</button><b>🔇 இந்த போனில் தமிழ்க் குரல் கிடைக்கவில்லை</b><ol><li>போன் <b>Settings</b> திறக்கவும் → தேடலில் <b>"Text-to-speech"</b> என்று தட்டச்சு செய்யவும்.</li><li><b>Preferred engine</b> → <b>Speech Services by Google</b> தேர்வு செய்யவும்.</li><li>அதன் ⚙ → <b>Install voice data</b> → <b>தமிழ் (இந்தியா)</b> → பதிவிறக்கவும்.</li><li>ஆப்பை மூடித் திறந்து மீண்டும் 🔊 தொடவும்.</li></ol><p class="sm">தமிழ்க் குரல் நிறுவியபின் இணையம் இல்லாமலும் படிக்கும்.</p><button class="pri" id="sayGT" style="width:100%;margin-top:6px">🌐 Google Translate-ல் திறந்து கேட்க</button><p class="sm" style="margin-top:4px">அங்கே தமிழ்ப் பகுதியில் உள்ள 🔊 ஒலிக் குறியைத் தொடுங்கள்.</p><p class="sm" style="opacity:.75;margin-top:6px">சோதனைத் தகவல் – போன் குரல்: ${esc(SAYDG.tts||"-")} · இணையக் குரல்: ${esc(SAYDG.net||"-")}</p>`;
+  h.querySelector("#sayGT").onclick=()=>{const r=BY[cur];if(!r)return;const t=sayText(r).slice(0,4500);window.open("https://translate.google.com/?sl=ta&tl=en&op=translate&text="+encodeURIComponent(t),"_blank")};h.classList.remove("hide");h.querySelector(".sayx").onclick=()=>h.classList.add("hide")}
 document.addEventListener("click",e=>{if(e.target.closest("#sayB"))sayGo()});
 {const f0=dayText;dayText=function(r){const t=f0(r),x=rsOn(r&&r.d);return x?t+"\n\n🎁 இன்றைய பஞ்சாங்கம் வழங்குவோர்: "+x.n+(x.l?" – "+x.l:"")+(x.p?" · 📞 "+x.p:""):t}}
 document.addEventListener("click",e=>{const d=e.target.closest("[data-addel]");if(d&&confirmDel(d))DB.doc("adimg/"+d.dataset.addel).delete().then(()=>toast("விளம்பரம் நீக்கப்பட்டது")).catch(()=>{})});
@@ -2279,7 +2281,7 @@ $("#dlgCopy").onclick=async()=>{if(!cardBlob)return;try{const im0=$("#dlgImg"),t
 new MutationObserver(()=>{$("#dlgShare").classList.toggle("hide",!canShareImg())}).observe($("#dlg"),{attributes:true,attributeFilter:["class"]});
 
 // app update notice
-const APP_BUILD="1798185073";const APP_VER="3.4";let UPD=null,UPDF=null;
+const APP_BUILD="1798186072";const APP_VER="3.5";let UPD=null,UPDF=null;
 function installedVer(){const m=location.hash.match(/^#apk-(\d+)-(\d+)$/);return m?m[1]+"."+m[2]:APP_VER}
 function vnum(v){const[a,b]=String(v||"0").split(".").map(x=>parseInt(x)||0);return a*1000+b}
 function latestUpd(){const c=[UPD,UPDF].filter(x=>x&&x.ver);c.sort((a,b)=>vnum(b.ver)-vnum(a.ver));return c[0]||null}
