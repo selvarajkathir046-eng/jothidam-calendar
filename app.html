@@ -814,7 +814,7 @@ function sayText(r){const d=pd(r.d),isT=r.d===ymd(new Date()),L=[];
   return L.join("\n").replace(/[★☆•·|]/g," ").replace(/ – /g," முதல் ").replace(/[“”"]/g,"").replace(/\.{2,}/g,".")}
 function sayParts(t){const out=[];t.split(/\n+|(?<=\.)\s+/).forEach(x=>{x=x.trim();if(!x)return;while(x.length>180){let k=x.lastIndexOf(",",180);if(k<60)k=x.lastIndexOf(" ",180);if(k<60)k=180;out.push(x.slice(0,k+1));x=x.slice(k+1).trim()}if(x)out.push(x)});return out}
 function sayBtn(on){SAYING=on;const b=$("#sayB");if(!b)return;b.classList.toggle("on",on);b.querySelector("b").textContent=on?"நிறுத்த தொடவும்":"இன்றைய பஞ்சாங்கம் கேளுங்கள்";b.querySelector(".si").textContent=on?"⏹️":"🔊"}
-function sayStop(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(SAYA){try{SAYA.pause()}catch(e){}SAYA=null}sayBtn(false)}
+function sayStop(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(SAYA){try{SAYA.onended=null;SAYA.pause()}catch(e){}SAYA=null}sayBtn(false)}
 function taVoice(){try{return(speechSynthesis.getVoices()||[]).find(v=>/^ta([-_]|$)/i.test(v.lang))||null}catch(e){return null}}
 function sayTTS(P,v){return new Promise(res=>{let ok=false;try{speechSynthesis.cancel()}catch(e){}
   try{P.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);if(v)u.voice=v;u.lang=v?v.lang:"ta-IN";u.rate=.92;
@@ -822,9 +822,11 @@ function sayTTS(P,v){return new Promise(res=>{let ok=false;try{speechSynthesis.c
     if(i===P.length-1){u.onend=()=>{if(!ok){ok=true;res(true)}sayBtn(false)};u.onerror=()=>{if(!ok)res(false);sayBtn(false)}}
     speechSynthesis.speak(u)})}catch(e){res(false);return}
   setTimeout(()=>{if(!ok){try{speechSynthesis.cancel()}catch(e){}res(false)}},3500)})}
-function sayNet(P){return new Promise(res=>{let i=0,st=false;const next=()=>{if(!SAYING)return;if(i>=P.length)return sayBtn(false);const a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&tl=ta&client=tw-ob&q="+encodeURIComponent(P[i++]));SAYA=a;a.onended=next;
-  a.onplaying=()=>{if(!st){st=true;res(true)}};a.onerror=()=>{if(!st)res(false);else sayStop()};a.play().catch(()=>{if(!st)res(false)})};next()})}
-async function sayGo(){if(SAYING)return sayStop();const r=BY[cur];if(!r)return;$("#sayH").classList.add("hide");const P=sayParts(sayText(r));sayBtn(true);
+let SAYEL=null;const SIL="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function sayUnlock(){try{if(!SAYEL){SAYEL=new Audio();SAYEL.preload="auto"}SAYEL.src=SIL;const q=SAYEL.play();if(q&&q.catch)q.catch(()=>{})}catch(e){}}
+function sayNet(P){return new Promise(res=>{let i=0,st=false;const a=SAYEL||(SAYEL=new Audio());SAYA=a;const next=()=>{if(!SAYING)return;if(i>=P.length)return sayBtn(false);a.src="https://translate.google.com/translate_tts?ie=UTF-8&tl=ta&client=tw-ob&q="+encodeURIComponent(P[i++]);a.onended=next;
+  a.onplaying=()=>{if(!st){st=true;res(true)}};a.onerror=()=>{if(!st)res(false);else sayStop()};const q=a.play();if(q&&q.catch)q.catch(()=>{if(!st)res(false)})};next();setTimeout(()=>{if(!st)res(false)},8000)})}
+async function sayGo(){if(SAYING)return sayStop();const r=BY[cur];if(!r)return;sayUnlock();$("#sayH").classList.add("hide");const P=sayParts(sayText(r));sayBtn(true);
   if(window.speechSynthesis&&window.SpeechSynthesisUtterance){let v=taVoice();if(!v){await new Promise(res=>{try{speechSynthesis.onvoiceschanged=res}catch(e){}setTimeout(res,1200)});v=taVoice()}
     if(await sayTTS(P,v))return}
   try{if(navigator.onLine!==false&&await sayNet(P))return}catch(e){}
@@ -2277,7 +2279,7 @@ $("#dlgCopy").onclick=async()=>{if(!cardBlob)return;try{const im0=$("#dlgImg"),t
 new MutationObserver(()=>{$("#dlgShare").classList.toggle("hide",!canShareImg())}).observe($("#dlg"),{attributes:true,attributeFilter:["class"]});
 
 // app update notice
-const APP_BUILD="1798184591";const APP_VER="3.3";let UPD=null,UPDF=null;
+const APP_BUILD="1798185073";const APP_VER="3.4";let UPD=null,UPDF=null;
 function installedVer(){const m=location.hash.match(/^#apk-(\d+)-(\d+)$/);return m?m[1]+"."+m[2]:APP_VER}
 function vnum(v){const[a,b]=String(v||"0").split(".").map(x=>parseInt(x)||0);return a*1000+b}
 function latestUpd(){const c=[UPD,UPDF].filter(x=>x&&x.ver);c.sort((a,b)=>vnum(b.ver)-vnum(a.ver));return c[0]||null}
