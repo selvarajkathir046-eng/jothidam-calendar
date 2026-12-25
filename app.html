@@ -259,6 +259,8 @@ small.pdt{display:block;margin:0 2px 6px;font-size:12.5px;font-weight:700;color:
 .gbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:-4px -4px 10px;padding:8px 6px;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid #ede9fe}.gback{flex:none;border:0;border-radius:14px;padding:8px 14px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#6d28d9,#db2777);min-height:40px}.gbar b{font-size:16px;color:#3b0764;line-height:1.3}
 .gsec>h2:first-of-type,.gsec>h3:first-of-type{display:none}
 .adw{position:relative;margin:10px 18px 2px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(76,29,149,.14);border:1px solid #ede9fe}.adw .adimg{display:block}.adw img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;background:#f5f3ff}.adtag{position:absolute;top:8px;left:8px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px}.adnm{padding:7px 12px;font-weight:800;font-size:14px;color:#3b0764}.adnm span{font-weight:600;font-size:12px;color:#16a34a}.addots{position:absolute;bottom:40px;right:10px;display:flex;gap:4px}.addots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6)}.addots i.on{background:#fff}
+.sayb{display:flex;gap:12px;align-items:center;width:calc(100% - 36px);margin:10px 18px 0;padding:10px 14px;border:0;border-radius:18px;text-align:left;color:#fff;background:linear-gradient(110deg,#0f766e,#0891b2 55%,#6366f1);box-shadow:0 6px 16px rgba(8,145,178,.3);min-height:0}.sayh{position:relative;margin:8px 18px 0;padding:12px 14px;border-radius:16px;background:#ecfeff;border:1px solid #a5f3fc;color:#164e63;font-size:13.5px}.sayh>b{display:block;padding-right:36px}.sayh ol{margin:8px 0 4px;padding-left:20px}.sayh li{margin:4px 0}.sayx{position:absolute;top:6px;right:6px;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:0;background:#cffafe;color:#155e75}
+.sayb .si{font-size:28px;flex:none;width:38px;text-align:center}.sayb b{display:block;font-size:15.5px}.sayb small{display:block;font-size:12px;opacity:.9}.sayb.on{background:linear-gradient(110deg,#be123c,#e11d48 60%,#f97316);animation:sayP 1.4s ease-in-out infinite}@keyframes sayP{50%{box-shadow:0 0 0 6px rgba(225,29,72,.25)}}
 .adpromo{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border:2px dashed #f59e0b;border-radius:18px;background:linear-gradient(135deg,#fff7ed,#fef3c7);color:#7c2d12;min-height:0}.adpromo>span{display:block;min-width:0}.adpromo>span:first-child{font-size:30px;flex:none;width:40px;text-align:center}.adpromo>span:last-child{flex:1}.adpromo b{display:block;font-size:15px}.adpromo small{display:block;font-size:12.5px;color:#9a3412;font-weight:600;margin-top:2px}.adw:has(.adpromo){border:0;box-shadow:none;background:none}
 .adask{display:block;width:100%;border:0;border-top:1px solid #f3e8ff;border-radius:0;background:#faf5ff;color:#7c3aed;font-size:12.5px;font-weight:700;padding:6px 12px;min-height:0;text-align:right}
 .rsb{display:flex;gap:10px;align-items:center;margin:10px 18px 2px;padding:9px 14px;border-radius:16px;background:linear-gradient(110deg,#fef3c7,#fde68a 55%,#fbbf24);color:#422006;text-decoration:none;box-shadow:0 4px 14px rgba(180,83,9,.22)}.rsb>span:first-child{font-size:26px}.rsb small{display:block;font-size:11.5px;font-weight:700;color:#92400e}.rsb b{display:block;font-size:16px;line-height:1.25}.rsb i{display:block;font-style:normal;font-size:12.5px;color:#713f12}.rsb em{margin-left:auto;font-style:normal;font-size:22px}
@@ -360,6 +362,7 @@ i.msc{display:inline-block;font-style:normal;font-size:9.5px;font-weight:900;lin
     <div class="dnav"><button id="pv" aria-label="முந்தைய நாள">‹</button><input type="date" id="dPick" min="2020-01-01" max="2030-12-31" aria-label="தேதி"><button id="nx" aria-label="அடுத்த நாள்">›</button><button id="td">இன்று</button></div>
     <div class="avd hide" id="dAvoid"></div>
     <div class="krday" id="dKural"></div>
+    <button class="sayb" id="sayB" type="button"><span class="si">🔊</span><span><b>இன்றைய பஞ்சாங்கம் கேளுங்கள்</b><small>தமிழில் படித்துச் சொல்லும்</small></span></button><div class="sayh hide" id="sayH"></div>
     <div class="tmr hide" id="dTmr"></div>
     <div class="nowb hide" id="dNow"></div>
     <a class="rsb hide" id="dRs" target="_blank" rel="noopener"></a><div class="adw hide" id="dAdv"></div><div class="ico-g" id="dIco"></div><div id="dIcoP"></div>
@@ -637,7 +640,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 <style>
 .dlg{position:fixed;inset:0;z-index:40;background:#000c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;gap:10px}
 .dlg img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:10px}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:50;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:18px;z-index:50;max-width:min(90vw,420px);width:max-content;text-align:center;line-height:1.45}
 </style>
 <div class="dlg hide" id="galDlg"><div class="sheet pad gv"><img id="galImg" alt=""><p id="galCap" style="margin:8px 0 4px;font-weight:700"></p><p id="galDt" class="sm" style="margin:0 0 8px"></p><div class="row" style="justify-content:center;gap:8px"><button id="galPrev" aria-label="முந்தைய படம்">‹ முந்தைய</button><button id="galNext" aria-label="அடுத்த படம்">அடுத்த ›</button><button class="gold" id="galClose">மூடு</button></div></div></div>
 <div class="dlg hide" id="lgDlg"><div class="sheet pad" style="max-width:360px;width:100%"><h3 style="margin:0 0 6px">நிர்வாகி உள்நுழைவு</h3><p class="sm" style="margin:0 0 6px">GitHub-ல் உருவாக்கிய டோக்கனை (ghp_ என்று தொடங்கும்) இங்கே ஒட்டுங்கள். இந்த மொபைலில் மட்டும் சேமிக்கப்படும் – யாருக்கும் பகிர வேண்டாம்.</p><label for="lgPw">GitHub டோக்கன்</label><input id="lgPw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row" style="margin-top:12px"><button class="pri" id="lgGo">உள்நுழை</button><button id="lgX">ரத்து</button></div></div></div>
@@ -787,6 +790,47 @@ function drawAdCard(){const P=adPk(),C=[["#c2410c","#fff1e6"],["#7c3aed","#f3ecf
   return drawList({photo:new Date().getMonth(),title:"விளம்பரம்",sub:"செய்ய அழைக்கிறோம்",sub2:"உங்கள் கடை / தொழிலுக்கு தினசரி விளம்பரம்",pill:"இந்த ஆப்பில் உங்கள் விளம்பரம்",name:"vilambara-kattanam.jpg",bh:150,
     items:P.map((p,i)=>({band:C[i%C.length][0],bg:C[i%C.length][1],head:p.p?"கட்டணம் ₹"+p.p:"கட்டணம் – தொடர்பு கொள்ளவும்",big:p.n,line:p.d})),
     notes:["தினமும் காலண்டர், பஞ்சாங்கம், நல்ல நேரம் பார்க்கும் அனைவருக்கும் உங்கள் விளம்பரம் தெரியும். தொட்டால் உங்களுக்கு நேரடி அழைப்பு / WhatsApp."]})}
+
+// ======== குரலில் பஞ்சாங்கம் ========
+let SAYING=false,SAYA=null;
+function sayT(m,b){return tm(Math.round(m),b).replace(/(\d{1,2})\.(\d{2})/,(x,h,mi)=>h+" மணி"+(+mi?" "+(+mi)+" நிமிடம்":""))}
+function sayText(r){const d=pd(r.d),isT=r.d===ymd(new Date()),L=[];
+  L.push(cfg.name+".");
+  L.push((isT?"இன்று ":"")+d.getDate()+" "+EMON[d.getMonth()]+" "+d.getFullYear()+", "+WK[d.getDay()]+". "+TMON[r.tm]+" "+r.td+", "+tYear(r)+" வருடம்.");
+  const sp=(lab,arr,nm)=>{const a=dayList(arr,r);if(!a.length)return;L.push(lab+": "+nm(a[0][0])+", "+sayT(a[0][2],r.d)+" வரை"+(a[1]?". பிறகு "+nm(a[1][0]):"")+".")};
+  sp("திதி",r.ti,i=>tn(i)+" "+pk(i));sp("நட்சத்திரம்",r.nk,i=>NAK[i]);sp("யோகம்",r.yo,i=>YOG[i]);
+  L.push("சூரிய உதயம் "+sayT(r.sr,r.d)+". சூரிய அஸ்தமனம் "+sayT(r.ss,r.d)+".");
+  const nl=nalla(r);if(nl.length)L.push("நல்ல நேரம்: "+nl.map(x=>sayT(x.s,r.d)+" முதல் "+sayT(x.e,r.d)+" வரை").join(", ")+".");
+  L.push("ராகு காலம்: "+sayT(r.rk[0],r.d)+" முதல் "+sayT(r.rk[1],r.d)+" வரை.");
+  L.push("எமகண்டம்: "+sayT(r.yg[0],r.d)+" முதல் "+sayT(r.yg[1],r.d)+" வரை.");
+  const f=r.f.map(x=>x[0]);if(f.length)L.push("இன்றைய விசேஷம்: "+f.join(", ")+".");
+  if(r.h)L.push("அரசு விடுமுறை: "+r.h+".");
+  try{const ev=evOn(r.d);if(ev.length)L.push("நிலைய அறிவிப்பு: "+ev.map(e=>e.t+(e.tm?", "+e.tm:"")).join(". ")+".")}catch(e){}
+  if(isT){try{const o=hrNowR();if(o){const h=horai(o.r).find(x=>o.m>=x.s&&o.m<x.e);if(h)L.push("இப்போது "+HL[h.p]+" ஹோரை, "+sayT(h.e,o.r.d)+" வரை. "+(HGOOD[h.p]?"இது சுப ஹோரை.":"இது அசுப ஹோரை."))}}catch(e){}}
+  if(ME.n>=0){try{const q=dayQ(r),mid=(r.sr+r.ss)/2,n=(r.nk.find(x=>x[1]<=mid&&x[2]>mid)||r.nk[0])[0],t=TARA[((n-ME.n+27)%27)%9];
+    L.push("உங்கள் நட்சத்திரம் "+NAK[ME.n]+". "+(/தாரை$/.test(t[0])?t[0]:t[0]+" தாரை")+". "+(q.c8?"சந்திராஷ்டமம், கவனமாக இருங்கள்.":q.good?"இன்று உங்களுக்கு நல்ல நாள்.":"இன்று சாதாரண நாள்."))}catch(e){}
+    if(typeof sayJo==="function"){try{const x=sayJo(r);if(x)L.push(x)}catch(e){}}}
+  try{const x=rsOn(r.d);if(x)L.push("இன்றைய பஞ்சாங்கம் வழங்குவோர்: "+x.n+(x.l?", "+x.l:"")+".")}catch(e){}
+  return L.join("\n").replace(/[★☆•·|]/g," ").replace(/ – /g," முதல் ").replace(/[“”"]/g,"").replace(/\.{2,}/g,".")}
+function sayParts(t){const out=[];t.split(/\n+|(?<=\.)\s+/).forEach(x=>{x=x.trim();if(!x)return;while(x.length>180){let k=x.lastIndexOf(",",180);if(k<60)k=x.lastIndexOf(" ",180);if(k<60)k=180;out.push(x.slice(0,k+1));x=x.slice(k+1).trim()}if(x)out.push(x)});return out}
+function sayBtn(on){SAYING=on;const b=$("#sayB");if(!b)return;b.classList.toggle("on",on);b.querySelector("b").textContent=on?"நிறுத்த தொடவும்":"இன்றைய பஞ்சாங்கம் கேளுங்கள்";b.querySelector(".si").textContent=on?"⏹️":"🔊"}
+function sayStop(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(SAYA){try{SAYA.pause()}catch(e){}SAYA=null}sayBtn(false)}
+function taVoice(){try{return(speechSynthesis.getVoices()||[]).find(v=>/^ta([-_]|$)/i.test(v.lang))||null}catch(e){return null}}
+function sayTTS(P,v){return new Promise(res=>{let ok=false;try{speechSynthesis.cancel()}catch(e){}
+  try{P.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);if(v)u.voice=v;u.lang=v?v.lang:"ta-IN";u.rate=.92;
+    if(i===0){u.onstart=()=>{ok=true;res(true)};u.onerror=()=>{if(!ok)res(false)}}
+    if(i===P.length-1){u.onend=()=>{if(!ok){ok=true;res(true)}sayBtn(false)};u.onerror=()=>{if(!ok)res(false);sayBtn(false)}}
+    speechSynthesis.speak(u)})}catch(e){res(false);return}
+  setTimeout(()=>{if(!ok){try{speechSynthesis.cancel()}catch(e){}res(false)}},3500)})}
+function sayNet(P){return new Promise(res=>{let i=0,st=false;const next=()=>{if(!SAYING)return;if(i>=P.length)return sayBtn(false);const a=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&tl=ta&client=tw-ob&q="+encodeURIComponent(P[i++]));SAYA=a;a.onended=next;
+  a.onplaying=()=>{if(!st){st=true;res(true)}};a.onerror=()=>{if(!st)res(false);else sayStop()};a.play().catch(()=>{if(!st)res(false)})};next()})}
+async function sayGo(){if(SAYING)return sayStop();const r=BY[cur];if(!r)return;$("#sayH").classList.add("hide");const P=sayParts(sayText(r));sayBtn(true);
+  if(window.speechSynthesis&&window.SpeechSynthesisUtterance){let v=taVoice();if(!v){await new Promise(res=>{try{speechSynthesis.onvoiceschanged=res}catch(e){}setTimeout(res,1200)});v=taVoice()}
+    if(await sayTTS(P,v))return}
+  try{if(navigator.onLine!==false&&await sayNet(P))return}catch(e){}
+  sayStop();sayHelp()}
+function sayHelp(){const h=$("#sayH");h.innerHTML=`<button class="sayx" aria-label="மூடு">✕</button><b>🔇 இந்த போனில் தமிழ்க் குரல் கிடைக்கவில்லை</b><ol><li>போன் <b>Settings</b> திறக்கவும் → தேடலில் <b>"Text-to-speech"</b> என்று தட்டச்சு செய்யவும்.</li><li><b>Preferred engine</b> → <b>Speech Services by Google</b> தேர்வு செய்யவும்.</li><li>அதன் ⚙ → <b>Install voice data</b> → <b>தமிழ் (இந்தியா)</b> → பதிவிறக்கவும்.</li><li>ஆப்பை மூடித் திறந்து மீண்டும் 🔊 தொடவும்.</li></ol><p class="sm">தமிழ்க் குரல் நிறுவியபின் இணையம் இல்லாமலும் படிக்கும்.</p>`;h.classList.remove("hide");h.querySelector(".sayx").onclick=()=>h.classList.add("hide")}
+document.addEventListener("click",e=>{if(e.target.closest("#sayB"))sayGo()});
 {const f0=dayText;dayText=function(r){const t=f0(r),x=rsOn(r&&r.d);return x?t+"\n\n🎁 இன்றைய பஞ்சாங்கம் வழங்குவோர்: "+x.n+(x.l?" – "+x.l:"")+(x.p?" · 📞 "+x.p:""):t}}
 document.addEventListener("click",e=>{const d=e.target.closest("[data-addel]");if(d&&confirmDel(d))DB.doc("adimg/"+d.dataset.addel).delete().then(()=>toast("விளம்பரம் நீக்கப்பட்டது")).catch(()=>{})});
 
@@ -1936,6 +1980,7 @@ const RCOL=["#c0182c","#1f8f4e","#d18a00","#2a46a8","#c0182c","#1f8f4e","#7a2aa8
 function rasiDay(k){const r=BY[k];if(!r)return null;const mid=(r.sr+r.ss)/2,m=(r.mr.find(x=>x[1]>mid)||r.mr[r.mr.length-1])[0];
   return RASI.map((n,i)=>{const pos=((m-i+12)%12)+1;return{n,i,pos,p:RP[pos-1]}})}
 const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+function sayJo(r){if(ME.r<0)return"";const R=rasiDay(r.d);if(!R)return"";const x=R[ME.r];return RASI[ME.r]+" ராசிக்கு இன்றைய பலன்: "+x.p[1]+". "+(x.p[2]||"")}
 function renderJo(){const sv=$("#joSrv");if(!sv)return;const ph=String(cfg.phone||"").replace(/\D/g,"").slice(-10);
   const L=String(cfg.srv||DEF.srv).split("\n").map(x=>x.trim()).filter(Boolean);
   sv.innerHTML=L.map(n=>`<a class="srv" target="_blank" rel="noopener" href="https://wa.me/91${ph}?text=${encodeURIComponent(`வணக்கம், "${n}" ஆலோசனைக்கு முன்பதிவு செய்ய விரும்புகிறேன்.\nபெயர்: \nபிறந்த தேதி: \nபிறந்த நேரம்: \nபிறந்த ஊர்: `)}"><span>${esc(n)}</span><b>முன்பதிவு ›</b></a>`).join("");
@@ -1968,7 +2013,7 @@ const num=m=>{let d=String(m||"").replace(/\D/g,"").replace(/^0+/,"");if(d.lengt
 const wa=(to,t)=>{const n=to?num(to):"";return"https://api.whatsapp.com/send?"+(n?"phone="+n+"&":"")+"text="+encodeURIComponent(t)};
 const MS=[...Array(11*12).keys()].map(i=>[2020+Math.floor(i/12),i%12]);const MSY=()=>MS.filter(m=>String(m[0])===thYr());const MKof=m=>m[0]+"-"+String(m[1]+1).padStart(2,"0");const MY=()=>MS[mon][0],MM=()=>MS[mon][1],MK=()=>MKof(MS[mon]);
 let POU={},BK=[],bType="",bPaidV=false,DATA=[],BY={},INFO=[],DB=null,ADMIN=false,DL=null,cfg=JSON.parse(JSON.stringify(DEF)),EV=[],AM={},SP={},ADS=[],PH={},cur="2027-01-01",mon=0,cardBlob=null;
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.remove("hide");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add("hide"),2800)}
+function toast(t,ms){const e=$("#toast");e.textContent=t;e.classList.remove("hide");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add("hide"),ms||2800)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("நகலெடுக்கப்பட்டது")}catch(e){toast("நகலெடுக்க இயலவில்லை")}}
 function per(h){return h<4?"இரவு":h<12?"காலை":h<16?"மதியம்":h<19?"மாலை":"இரவு"}
 const WKS=["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"];
@@ -2232,7 +2277,7 @@ $("#dlgCopy").onclick=async()=>{if(!cardBlob)return;try{const im0=$("#dlgImg"),t
 new MutationObserver(()=>{$("#dlgShare").classList.toggle("hide",!canShareImg())}).observe($("#dlg"),{attributes:true,attributeFilter:["class"]});
 
 // app update notice
-const APP_BUILD="1798176138";const APP_VER="3.1";let UPD=null,UPDF=null;
+const APP_BUILD="1798184591";const APP_VER="3.3";let UPD=null,UPDF=null;
 function installedVer(){const m=location.hash.match(/^#apk-(\d+)-(\d+)$/);return m?m[1]+"."+m[2]:APP_VER}
 function vnum(v){const[a,b]=String(v||"0").split(".").map(x=>parseInt(x)||0);return a*1000+b}
 function latestUpd(){const c=[UPD,UPDF].filter(x=>x&&x.ver);c.sort((a,b)=>vnum(b.ver)-vnum(a.ver));return c[0]||null}
