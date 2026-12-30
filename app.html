@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1e1b6e">
-<title>ஸ்ரீ செந்தில் ஆண்டவர் ஜோதிட நிலையம் – பஞ்சாங்கக் காலண்டர்</title>
+<title>ஜோதிட நிலையம் – பஞ்சாங்கக் காலண்டர்</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@600;800;900&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -186,7 +186,7 @@ nav button[aria-current=true]{color:#13246b;background:#e6ebff}
 </style>
 <header class="top">
   <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f4b400"/><path d="M12 3.5c2.2 3 2.6 5.4 0 8-2.6-2.6-2.2-5 0-8z" fill="#fff"/><rect x="11" y="11" width="2" height="9" rx="1" fill="#fff"/><path d="M9 13.5h6" stroke="#7e22ce" stroke-width="1.6" stroke-linecap="round"/></svg>
-  <div><b id="tName">ஸ்ரீ செந்தில் ஆண்டவர் ஜோதிட நிலையம்</b><small id="tSub">1990 – 2040 பஞ்சாங்கக் காலண்டர்</small></div>
+  <div><b id="tName">ஜோதிட நிலையம்</b><small id="tSub">1990 – 2040 பஞ்சாங்கக் காலண்டர்</small></div>
   <button class="ic mebtn" id="meBtn" aria-label="இன்று உங்களுக்கு எப்படி?" onclick="meToggle()">✨</button><button class="ic nadm" id="lgOpen2" aria-label="நிர்வாகி உள்நுழைவு" style="font-size:20px">🔒</button><div class="lngh" data-notr><button type="button" data-lang="ta" class="lngb">த</button><button type="button" data-lang="en" class="lngb">EN</button><button type="button" data-lang="te" class="lngb">తె</button></div>
   <button class="ic adm hide" data-go="admin" aria-label="நிர்வாகம்"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
 </header>
@@ -1140,7 +1140,7 @@ function pcData(r){const P=prDay(r),seg=(a,nm)=>{const L=dayList(a,r);return L.l
   const ti=seg(r.ti,i=>pk(i)+" "+tn(i)),ni=seg(r.nk,i=>NAK[i]),yo=seg(r.yo,i=>YOG[i]),ka=seg(r.ka,kn);ti.nx=(()=>{const L=dayList(r.ti,r);return L[1]?tn(L[1][0]):""})();
   const nok=PR_NOKD[nokOf(P.nk)],c8r=(P.mS+5)%12,c8n=(P.nk+11)%27,f=r.f.map(x=>x[0]),ev=(()=>{try{return evOn(r.d)}catch(e){return[]}})();
   return{P,ti,ni,yo,ka,nok,c8r,c8n,f,ev}}
-const pcBrand=()=>typeof sayJo==="function"?{top:"🙏 ஶ்ரீ செந்தில் ஆண்டவர் துணை 🙏",f1:"ஜோதிடர் செல்வராஜ் · 📞 "+(cfg.phone||""),f2:"ஜாதகம் · திருமணப் பொருத்தம் · முகூர்த்தம் · senthilandavar.netlify.app",g:["#6b1d5e","#b91c1c","#ea580c"],fg:["#4c1d95","#9d174d"]}:{top:"🙏 ஓம் சரவணபவ 🙏",f1:String(cfg.name).replace(/ஸ்ரீ/g,"ஶ்ரீ"),f2:(cfg.phone?"📞 "+cfg.phone+" · ":"")+"அனைவரும் வருக · இறையருள் பெறுக",g:["#7c2d12","#b45309","#be185d"],fg:["#7c2d12","#9d174d"]};
+const pcBrand=()=>typeof sayJo==="function"?{top:"🙏 "+(cfg.inv||"இறையருள் துணை")+" 🙏",f1:(String(cfg.trust||"").split("·")[0].trim()||String(cfg.name||""))+" · 📞 "+(cfg.phone||""),f2:String(cfg.deity||"ஜாதகம் · திருமணப் பொருத்தம் · முகூர்த்தம்"),g:["#6b1d5e","#b91c1c","#ea580c"],fg:["#4c1d95","#9d174d"]}:{top:"🙏 ஓம் சரவணபவ 🙏",f1:String(cfg.name).replace(/ஸ்ரீ/g,"ஶ்ரீ"),f2:(cfg.phone?"📞 "+cfg.phone+" · ":"")+"அனைவரும் வருக · இறையருள் பெறுக",g:["#7c2d12","#b45309","#be185d"],fg:["#7c2d12","#9d174d"]};
 async function drawPanch(k){await loadFonts();const r=BY[k],D=pcData(r),B=pcBrand(),W=1080,H=1920,cv=document.createElement("canvas"),c=cv.getContext("2d");cv.width=W;cv.height=H;
   const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#fff7ed");bg.addColorStop(1,"#fdf2f8");c.fillStyle=bg;c.fillRect(0,0,W,H);
   let g=c.createLinearGradient(0,0,W,0);B.g.forEach((x,i)=>g.addColorStop(i/(B.g.length-1),x));c.fillStyle=g;c.fillRect(0,0,W,222);
@@ -1162,7 +1162,7 @@ async function drawPanch(k){await loadFonts();const r=BY[k],D=pcData(r),B=pcBran
   g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,B.fg[0]);g.addColorStop(1,B.fg[1]);c.fillStyle=g;c.fillRect(0,H-130,W,130);
   FT(c,B.f1,W/2,H-72,48,24,W-60,"#fde047",900,"center");FT(c,B.f2,W/2,H-24,27,16,W-60,"#fff",700,"center");
   cardName=`panchangam-rasipalan-${k}.jpg`;return new Promise(res=>cv.toBlob(b=>{cardBlob=b;res(b)},"image/jpeg",.92))}
-function sayCard(r){const D=pcData(r),d=pd(r.d),L=[];L.push((typeof sayJo==="function"?"ஶ்ரீ செந்தில் ஆண்டவர் துணை. ":"ஓம் சரவணபவ. ")+"இன்றைய பஞ்சாங்கம் மற்றும் ராசிபலன்.");
+function sayCard(r){const D=pcData(r),d=pd(r.d),L=[];L.push((typeof sayJo==="function"?(cfg.inv||"இறையருள் துணை")+". ":"ஓம் சரவணபவ. ")+"இன்றைய பஞ்சாங்கம் மற்றும் ராசிபலன்.");
   L.push(tYear(r)+" ஆண்டு, "+TMON[r.tm]+" "+r.td+", "+WK[d.getDay()]+". "+d.getDate()+" "+EMON[d.getMonth()]+" "+d.getFullYear()+".");
   if(D.f.length)L.push("இன்றைய விசேஷம்: "+D.f.join(", ")+".");
   L.push("திதி: "+D.ti.v+", "+sayT(D.ti.e,r.d)+" வரை"+(D.ti.nx?". பின் "+D.ti.nx:"")+".");L.push("நட்சத்திரம்: "+D.ni.v+", "+sayT(D.ni.e,r.d)+" வரை"+(D.ni.nx?". பின் "+D.ni.nx:"")+".");
@@ -1385,7 +1385,7 @@ async function idbSet(k,v){const d=await idb();return new Promise((res,rej)=>{co
 async function gzJson(b64){const bin=atob(String(b64).replace(/\s/g,"")),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const ds=new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"));return JSON.parse(await new Response(ds).text())}
 function extMerge(arr){let n=0;arr.forEach(r=>{if(!BY[r.d]){DATA.push(r);BY[r.d]=r;n++}});if(n)DATA.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);return n}
 function extLoad(){if(EXT_P)return EXT_P;EXT_P=(async()=>{let t=null;try{t=await idbGet("ext1")}catch(e){}
-    if(!t&&navigator.onLine!==false){const O=typeof GH!=="undefined"?GH.o:"",Rp=typeof GH!=="undefined"?GH.r:"",B=typeof GH!=="undefined"?GH.br:"main";if(O)for(const u of[`https://raw.githubusercontent.com/${O}/${Rp}/${B}/dataext.txt?t=${Date.now()}`,`https://api.github.com/repos/${O}/${Rp}/contents/dataext.txt?ref=${B}`]){try{const rs=await fetch(u,{cache:"no-store",headers:u.includes("api.github")?{"Accept":"application/vnd.github.raw"}:{}});if(rs.ok){const x=await rs.text();if(x.length>1000&&/^H4sI/.test(x.trim())){t=x.trim();break}}}catch(e){}}
+    if(!t&&navigator.onLine!==false){const O=(typeof GH!=="undefined"&&GH.o)||"selvarajkathir046-eng",Rp=(typeof GH!=="undefined"&&GH.o)?GH.r:"jothidam-calendar",B=typeof GH!=="undefined"?GH.br:"main";if(O)for(const u of[`https://raw.githubusercontent.com/${O}/${Rp}/${B}/dataext.txt?t=${Date.now()}`,`https://api.github.com/repos/${O}/${Rp}/contents/dataext.txt?ref=${B}`]){try{const rs=await fetch(u,{cache:"no-store",headers:u.includes("api.github")?{"Accept":"application/vnd.github.raw"}:{}});if(rs.ok){const x=await rs.text();if(x.length>1000&&/^H4sI/.test(x.trim())){t=x.trim();break}}}catch(e){}}
       if(t){try{await idbSet("ext1",t)}catch(e){}}}
     if(!t)throw new Error("noext");extMerge(await gzJson(t));return true})().catch(e=>{EXT_P=null;throw e});return EXT_P}
 setTimeout(function extBg(){if(!DATA.length)return setTimeout(extBg,3000);extLoad().catch(()=>{})},12000);
@@ -3006,8 +3006,10 @@ const WK=["ஞாயிற்றுக்கிழமை","திங்கட்
 const UP=[3,5,7,11,20,21,22,23,25],DOWN=[1,2,8,9,10,15,18,19,24];
 const NOK={up:["மேல்நோக்கு நாள்","கட்டடம் கட்டத் தொடங்க, மேல்தளம் போட, மரம் நட, கொடி ஏற்ற, பதவியேற்க, மேல் நோக்கிய வளர்ச்சிக்குரிய செயல்களுக்கு உகந்தது."],down:["கீழ்நோக்கு நாள்","கிணறு, ஆழ்துளைக் கிணறு தோண்ட, அஸ்திவாரம் போட, பள்ளம் வெட்ட, கிழங்கு விதைக்க, சுரங்க வேலைகளுக்கு உகந்தது. சுப காரியங்களைத் தவிர்க்கலாம்."],sama:["சமநோக்கு நாள்","வாகனம் வாங்க, பயணம் தொடங்க, உழவு, சாலை / பாதை அமைக்க, வியாபாரப் பேச்சுகளுக்கு உகந்தது."]};
 const GRP=[["க்ஷிப்ர (லகு)",[0,7,12],"வியாபாரம் தொடங்க, மருந்து உட்கொள்ளத் தொடங்க, கல்வி, கலை கற்க, ஆபரணம் அணிய, பயணம்."],["மிருது (மென்மை)",[4,13,16,26],"திருமணம், புத்தாடை அணிய, நட்பு, இசை, நடனம், அலங்காரம், கலைப் பணிகள்."],["ஸ்திர (நிலை)",[3,11,20,25],"வீடு கட்டத் தொடங்க, கிரகப்பிரவேசம், விதை விதைக்க, மரம் நட, நிலையான செயல்கள்."],["சர (அசையும்)",[6,14,21,22,23],"பயணம், வாகனம் வாங்க, இடம் மாற, தோட்டம், புதிய முயற்சிகள்."],["உக்ர (கடுமை)",[1,9,10,19,24],"சுப காரியங்களைத் தவிர்க்கலாம்; கடினமான பணிகள், எதிர்ப்புகளைச் சமாளிக்கும் செயல்கள்."],["மிஸ்ர (கலப்பு)",[2,15],"அக்னி சம்பந்தமான பணிகள், உலோக வேலை, அன்றாடப் பணிகள்."],["தீக்ஷ்ண (கூர்மை)",[5,8,17,18],"சுப காரியங்களைத் தவிர்க்கலாம்; தீய பழக்கம் விடுதல், மந்திர உபாசனை, பிரிவினைச் செயல்கள்."]];
-const GH_URL="https://raw.githubusercontent.com/selvarajkathir046-eng/jothidam-calendar/main/data.json";
-const DEF={updUrl:"",name:"ஸ்ரீ செந்தில் ஆண்டவர் ஜோதிட நிலையம்",deity:"ஜாதகம் · பொருத்தம் · முகூர்த்தம் · வாஸ்து · பெயர் எண்",trust:"ஜோதிடர் செல்வராஜ் · இளம்பிள்ளை, சேலம்",phone:"9514391180",upi:"",times:"ஆலோசனைக்கு முன்பதிவு செய்து வரவும்.\n(நேரத்தை ⚙ நிலைய அமைப்புகளில் மாற்றலாம்)",map:"",srv:"ஜாதகம் கணித்தல்\nஜாதகப் பலன் ஆலோசனை\nதிருமணப் பொருத்தம்\nபெயர் எண் கணிதம் / பெயர் சூட்டுதல்\nமுகூர்த்தம் குறித்தல்\nவாஸ்து ஆலோசனை\nபிரசன்னம்\nதோஷ பரிகார ஆலோசனை\nவருடப் பலன் / பெயர்ச்சிப் பலன்",rates:{day:"",am:"",po:"",ad:""}};
+let SLB={};try{SLB=JSON.parse(localStorage.getItem("slBrand")||"{}")||{}}catch(e){SLB={}}
+const SELL_ED="1";
+const GH_URL=SLB.gho?("https://raw.githubusercontent.com/"+SLB.gho+"/"+(SLB.ghr||"jothidam-calendar")+"/main/data.json"):"";
+const DEF={updUrl:"",name:SLB.name||"ஜோதிட நிலையம்",deity:SLB.deity||"ஜாதகம் · பொருத்தம் · முகூர்த்தம் · வாஸ்து · பெயர் எண்",trust:SLB.trust||"",phone:SLB.phone||"",inv:SLB.inv||"இறையருள் துணை",upi:"",times:"ஆலோசனைக்கு முன்பதிவு செய்து வரவும்.\n(நேரத்தை ⚙ நிலைய அமைப்புகளில் மாற்றலாம்)",map:"",srv:"ஜாதகம் கணித்தல்\nஜாதகப் பலன் ஆலோசனை\nதிருமணப் பொருத்தம்\nபெயர் எண் கணிதம் / பெயர் சூட்டுதல்\nமுகூர்த்தம் குறித்தல்\nவாஸ்து ஆலோசனை\nபிரசன்னம்\nதோஷ பரிகார ஆலோசனை\nவருடப் பலன் / பெயர்ச்சிப் பலன்",rates:{day:"",am:"",po:"",ad:""}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
@@ -3036,9 +3038,9 @@ function thYr(){return cur.slice(0,4)}
 function grpOf(n){return GRP.find(g=>g[1].includes(n))}
 
 // emblem as SVG markup (fills its box)
-const EMB=`<svg viewBox="0 0 150 170" width="100%" height="100%" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="eg" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#ffe08a"/><stop offset=".38" stop-color="#7e22ce"/><stop offset="1" stop-color="#1e1b6e"/></radialGradient></defs><rect width="150" height="170" fill="url(#eg)"/><path d="M75 18C88 40 92 58 75 78C58 58 62 40 75 18Z" fill="#ffd54d" stroke="#fff" stroke-width="3"/><rect x="71" y="76" width="8" height="70" rx="3" fill="#ffd54d"/><path d="M60 92h30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><text x="75" y="162" text-anchor="middle" fill="#ffe08a" font-size="12" font-weight="700" font-family="Noto Sans Tamil">ஸ்ரீ செந்தில் ஆண்டவர்</text></svg>`;
+const EMB=`<svg viewBox="0 0 150 170" width="100%" height="100%" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="eg" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#ffe08a"/><stop offset=".38" stop-color="#7e22ce"/><stop offset="1" stop-color="#1e1b6e"/></radialGradient></defs><rect width="150" height="170" fill="url(#eg)"/><path d="M75 18C88 40 92 58 75 78C58 58 62 40 75 18Z" fill="#ffd54d" stroke="#fff" stroke-width="3"/><rect x="71" y="76" width="8" height="70" rx="3" fill="#ffd54d"/><path d="M60 92h30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><text x="75" y="162" text-anchor="middle" fill="#ffe08a" font-size="12" font-weight="700" font-family="Noto Sans Tamil">ஓம் சரவணபவ</text></svg>`;
 function photoFor(m){return PH["m"+m]||PH.main||""}
-function setArch(el,m){const u=photoFor(m);if(u&&/^data:image\/(jpeg|png|webp);base64,/.test(u)){el.innerHTML="";const im=new Image();im.alt="ஸ்ரீ செந்தில் ஆண்டவர்";im.src=u;el.append(im)}else el.innerHTML=EMB}
+function setArch(el,m){const u=photoFor(m);if(u&&/^data:image\/(jpeg|png|webp);base64,/.test(u)){el.innerHTML="";const im=new Image();im.alt="";im.src=u;el.append(im)}else el.innerHTML=EMB}
 
 function show(v){$$("main>section").forEach(s=>s.classList.toggle("hide",s.id!=="v-"+v));$$("#tabs button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.go===v)));scrollTo(0,0);if(v==="month")renderMonth();if(v==="temple")renderTemple();if(v==="guide"){renderGuide();gNav(GSEC_REQ);GSEC_REQ=""}if(v==="admin")renderAdmin()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)show(b.dataset.go);const c=e.target.closest("[data-day]");if(c){cur=c.dataset.day;renderDay();show("day")}});
@@ -3282,7 +3284,7 @@ $("#dlgCopy").onclick=async()=>{if(!cardBlob)return;try{const im0=$("#dlgImg"),t
 new MutationObserver(()=>{$("#dlgShare").classList.toggle("hide",!canShareImg())}).observe($("#dlg"),{attributes:true,attributeFilter:["class"]});
 
 // app update notice
-const APP_BUILD="1798646973";const APP_VER="7.1";let UPD=null,UPDF=null;
+const APP_BUILD="1798649453";const APP_VER="1.0";let UPD=null,UPDF=null;
 function installedVer(){const m=location.hash.match(/^#apk-(\d+)-(\d+)$/);return m?m[1]+"."+m[2]:APP_VER}
 function vnum(v){const[a,b]=String(v||"0").split(".").map(x=>parseInt(x)||0);return a*1000+b}
 function latestUpd(){const c=[UPD,UPDF].filter(x=>x&&x.ver);c.sort((a,b)=>vnum(b.ver)-vnum(a.ver));return c[0]||null}
@@ -3297,7 +3299,7 @@ $("#upClear").onclick=async()=>{if(DB){try{await DB.doc("config/app").delete();t
 
 // snapshot for signed-out viewers / APK
 let SNAPD={};
-function useSnap(S){if(!S||!S.at)return;SNAPD=S;if(S.cfg){cfg={...DEF,...S.cfg};cfg.rates={...DEF.rates,...(S.cfg.rates||{})}}if(DEF.noPh&&String(cfg.phone||"").replace(/\D/g,"").slice(-10)==="9514391180")cfg.phone="";if(DEF.noPh&&/9514391180/.test(cfg.sayAd||""))cfg.sayAd="";EV=S.ev||[];AM=S.am||{};SP=S.sp||{};ADS=S.ads||[];PH=S.ph||{};POU=S.pou||{};if(S.upd)UPDF=S.upd;checkUpd()}
+function useSnap(S){if(!S||!S.at)return;SNAPD=S;if(S.cfg){cfg={...DEF,...S.cfg};cfg.rates={...DEF.rates,...(S.cfg.rates||{})}}brCfg();if(DEF.noPh&&String(cfg.phone||"").replace(/\D/g,"").slice(-10)==="9514391180")cfg.phone="";if(DEF.noPh&&/9514391180/.test(cfg.sayAd||""))cfg.sayAd="";EV=S.ev||[];AM=S.am||{};SP=S.sp||{};ADS=S.ads||[];PH=S.ph||{};POU=S.pou||{};if(S.upd)UPDF=S.upd;checkUpd()}
 function applySnap(){let S={};try{S=JSON.parse($("#SNAP").textContent||"{}")}catch(e){}let C=null;try{C=JSON.parse(localStorage.getItem("snapCache")||"null")}catch(e){}useSnap(C&&(!S.at||C.at>S.at)?C:S)}
 function snapObj(){return{at:Date.now(),cfg,ev:EV,am:AM,sp:SP,ads:ADS,ph:PH,pou:POU,upd:UPD||null}}
 function updCandidates(u){const out=[u];const m=u.match(/^(https:\/\/raw\.githubusercontent\.com\/[^?#]+\/)([^\/?#]+)$/);if(m&&/temple-data/i.test(decodeURIComponent(m[2]))){const base=m[1];out.push(base+"temple-data.json");for(let k=1;k<=12;k++)out.push(base+encodeURIComponent(`temple-data (${k}).json`))}return[...new Set(out)]}
@@ -3308,7 +3310,7 @@ async function pullUpd(silent){const u=cfg.updUrl||GH_URL;if(!/^https:\/\//.test
   if(got.at>(SNAPD.at||0)){try{localStorage.setItem("snapCache",JSON.stringify(got))}catch(e){}useSnap(got);rerender();toast("புதிய தகவல்கள் ஏற்றப்பட்டன ✓")}else if(!silent)toast("ஏற்கனவே புதிய தகவல்கள் உள்ளன")}
 $("#updNow").onclick=()=>nvRefresh(false);
 // ---- இணைய சேமிப்பு (GitHub) ----
-const GH={o:"selvarajkathir046-eng",r:"jothidam-calendar",br:"main",priv:"jothidam-private",tok:""};
+const GH={o:SLB.gho||"",r:SLB.ghr||"jothidam-calendar",br:"main",priv:SLB.ghp||((SLB.ghr||"jothidam-calendar")+"-private"),tok:""};
 (()=>{const h=location.hostname.match(/^([^.]+)\.github\.io$/i);if(h){GH.o=h[1];const seg=location.pathname.split("/").filter(Boolean)[0];if(seg&&!/\.html?$/i.test(seg))GH.r=seg}})();
 const NV={docs:{},priv:{},at:0,subs:[],pw:"",srv:null,privSha:null};
 const nvClone=o=>JSON.parse(JSON.stringify(o===undefined?null:o));
@@ -3398,15 +3400,62 @@ setInterval(()=>nvRefresh(true),5*60*1000);
 const ghPutText=(repo,file,text,sha,msg)=>gh(`/repos/${GH.o}/${repo}/contents/${file}`,{method:"PUT",body:JSON.stringify({message:msg,content:b64e(text),branch:GH.br,...(sha?{sha}:{})})});
 const buildOf=h=>+((String(h||"").match(/APP_BUILD="(\d+)"/)||[])[1]||0);
 function appStat(m){const e=document.getElementById("appSt");if(e)e.textContent=m}
-async function appUpdCheck(){const t=Date.now();const urls=[`https://raw.githubusercontent.com/${GH.o}/${GH.r}/${GH.br}/app.html?t=${t}`,`https://api.github.com/repos/${GH.o}/${GH.r}/contents/app.html?ref=${GH.br}&t=${t}`];
+async function appUpdCheck(){const t=Date.now();const urls=[`https://raw.githubusercontent.com/selvarajkathir046-eng/jothidam-calendar/main/sell/app.html?t=${t}`,`https://api.github.com/repos/selvarajkathir046-eng/jothidam-calendar/contents/sell/app.html?ref=main&t=${t}`];
   for(const u of urls){try{const r=await fetch(u,{cache:"no-store",headers:/api\.github/.test(u)?{"Accept":"application/vnd.github.raw"}:{}});if(r.status===404)return;if(!r.ok)continue;const h=await r.text();const b=buildOf(h);
-      if(b>+APP_BUILD&&/<html/i.test(h)){try{localStorage.removeItem("appHtml");localStorage.setItem("appHtml",h)}catch(e){}
+      if(b>+APP_BUILD&&/<html/i.test(h)&&new RegExp("const SELL"+"_ED=").test(h)){try{localStorage.removeItem("appHtml");localStorage.setItem("appHtml",h)}catch(e){}
         toast("புதிய வடிவமைப்பு ஏற்றப்படுகிறது…");setTimeout(()=>{document.open();document.write(h);document.close()},900)}
       return}catch(e){}}}
+
+// ======== 🔒 விற்பனைப் பதிப்பு: உங்கள் நிலைய விவரம் + மென்பொருள் உரிமை ========
+function brCfg(){if(SLB.name)cfg.name=SLB.name;if(SLB.trust!=null&&SLB.trust!=="")cfg.trust=SLB.trust;if(SLB.phone)cfg.phone=SLB.phone;if(SLB.deity)cfg.deity=SLB.deity;cfg.inv=SLB.inv||cfg.inv||"இறையருள் துணை"}
+const CR_=(()=>{try{const b=atob("==QfiADOxETOzQTM1kDIeO5nwDytCDCixC+swCejxC+swC+vwCuqwCugwC+swC+hwCOI3KMICCL4vCL4yCL4/CL4oCL4gcLsg/LsgTKsgvYsg/Ksg3YsgzJsgDSjxCOswCetwCeowCugwCuhwCOINGL4yCL4/CL4lCL4CCL4GGL44CL4gAYsgDLsg3YsgbLsgDiONGL4wCL4HGL41CL4MCo4NGL4fCL4NGL4rCL4+CL44CL4iojIlRnIsICM4ETM5MDNxUTOg45kfCPI3KMIpFGbslGctFGbFBytCDSbhlXYslmTgEGZphGdvpEIyFmdhRmbBBCbphGduV2UgkmcTBSeiBSZyF2d0Z2bTJiOi4WZiwiIwgTMxkzM0ETN5AinT+J8gcrwgg4rgPrrg34rgPrrg/rrgrqrg34rg7qrgPrrgforgDytCDSjvCuruC+ruCOivCusuC+vuCOquCOIf6K4/6K4k6K4L+K4c6K4g04rgDrrgXrrg/prg34rgPqrgborgDSjvCusuC+vuCOpuCejvCOquCuhvCumuCOIA+K4w6K4N+K426K4goTjvC+suCegvCOsuCuivCuquCejvCequCuhvCuruCuI6ISY0Jye".split("").reverse().join(""));const j=new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)));let x=5381;for(const ch of j)x=((x*33)^ch.codePointAt(0))>>>0;return x===1929004041?JSON.parse(j):null}catch(e){return null}})();
+const CRT=()=>CR_?(CR_[LANG]||CR_.ta):"";
+function crBlock(){const d=document.createElement("div");d.setAttribute("data-notr","");d.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#1e1b4b;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font:700 18px/1.6 'Noto Sans Tamil',sans-serif";d.textContent="இந்த மென்பொருளின் உரிமைத் தகவல் மாற்றப்பட்டுள்ளது. தொடர்புக்கு: ஶ்ரீ செந்தில் ஆண்டவர் ஜோதிட நிலையம் · 9514391180";document.body.appendChild(d)}
+function crBar(){if(!CR_)return crBlock();let b=document.getElementById("crBar");const tb=document.getElementById("tabs"),bot=tb?tb.getBoundingClientRect().height:0;
+  if(!b){b=document.createElement("div");b.id="crBar";b.setAttribute("data-notr","");b.innerHTML='<span id="crTx"></span><button type="button" id="crEd" aria-label="நிலைய விவரம்">✏️</button>';document.body.appendChild(b);
+    b.querySelector("#crEd").onclick=brForm}
+  b.style.cssText=`position:fixed;left:0;right:0;bottom:${Math.round(bot)}px;z-index:60;display:flex;align-items:center;justify-content:center;gap:6px;background:#1e1b4b;color:#fde68a;font:700 11px/1.3 'Noto Sans Tamil','Noto Sans Telugu',sans-serif;padding:3px 6px;text-align:center;opacity:1;visibility:visible;transform:none;pointer-events:auto`;
+  const t=b.querySelector("#crTx");if(!t||t.textContent!==CRT()){if(t)t.textContent=CRT();else{b.remove();return crBar()}}
+  const e=b.querySelector("#crEd");if(e)e.style.cssText="border:0;background:transparent;color:#fde68a;font-size:13px;padding:0 4px;min-height:0;cursor:pointer";
+  if(!document.body.dataset.crp){document.body.dataset.crp="1";document.body.style.paddingBottom=(parseFloat(getComputedStyle(document.body).paddingBottom)||0)+24+"px"}}
+function crSplash(){if(!CR_)return;const d=document.createElement("div");d.setAttribute("data-notr","");d.id="crSp";
+  d.style.cssText="position:fixed;inset:0;z-index:2147483000;background:linear-gradient(160deg,#4c1d95,#9d174d);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:28px;font-family:'Noto Sans Tamil','Noto Sans Telugu',sans-serif;transition:opacity .4s";
+  const nm=String(cfg.name||"");d.innerHTML=`<div style="font-size:64px">🔱</div><div style="font-size:24px;font-weight:800;line-height:1.35"></div><div style="font-size:13px;opacity:.85;margin-top:18px"></div><div style="font-size:15px;font-weight:700;color:#fde68a;line-height:1.5"></div>`;
+  const q=d.querySelectorAll("div");q[1].textContent=nm;q[2].textContent=LANG==="en"?"Software made by":LANG==="te"?"సాఫ్ట్‌వేర్ తయారీ":"மென்பொருள் உருவாக்கம்";q[3].textContent=CRT().replace(/^[^:]*:\s*|^Software by\s*/,"");
+  document.body.appendChild(d);const go=()=>{d.style.opacity="0";setTimeout(()=>{d.remove();if(!SLB.name)brForm()},420)};setTimeout(go,1800);d.onclick=go}
+function brForm(){if(document.getElementById("brF"))return;const d=document.createElement("div");d.id="brF";
+  d.style.cssText="position:fixed;inset:0;z-index:2147482000;background:rgba(15,10,40,.6);display:flex;align-items:flex-end;justify-content:center";
+  const v=k=>String(SLB[k]||"").replace(/"/g,"&quot;");
+  d.innerHTML=`<div style="background:#fff;color:#1f2937;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 22px;font-family:'Noto Sans Tamil','Noto Sans Telugu',sans-serif">
+  <h3 style="margin:0 0 4px;font-size:19px;color:#4c1d95">🪔 உங்கள் நிலைய விவரம்</h3><p style="margin:0 0 12px;font-size:13px;color:#6b7280">இவை ஆப், போஸ்டர், PDF, WhatsApp செய்திகள் எல்லாவற்றிலும் உங்கள் பெயராக வரும்.</p>
+  <label style="font-weight:700;font-size:14px">நிலையப் பெயர் *</label><input id="brNm" value="${v("name")}" placeholder="எ.கா. ஶ்ரீ முருகன் ஜோதிட நிலையம்" style="width:100%;margin:4px 0 10px">
+  <label style="font-weight:700;font-size:14px">ஜோதிடர் பெயர் · ஊர்</label><input id="brTr" value="${v("trust")}" placeholder="எ.கா. ஜோதிடர் ராமன் · ஆத்தூர், சேலம்" style="width:100%;margin:4px 0 10px">
+  <label style="font-weight:700;font-size:14px">கைபேசி / WhatsApp எண் *</label><input id="brPh" value="${v("phone")}" inputmode="tel" placeholder="10 இலக்க எண்" style="width:100%;margin:4px 0 10px">
+  <label style="font-weight:700;font-size:14px">சேவைகள் வரி</label><input id="brDe" value="${v("deity")}" placeholder="ஜாதகம் · பொருத்தம் · முகூர்த்தம் · வாஸ்து · பெயர் எண்" style="width:100%;margin:4px 0 10px">
+  <label style="font-weight:700;font-size:14px">வாழ்த்து வரி (போஸ்டர் மேலே)</label><input id="brIn" value="${v("inv")}" placeholder="எ.கா. ஓம் சரவணபவ / இறையருள் துணை" style="width:100%;margin:4px 0 10px">
+  <details style="margin:4px 0 12px"><summary style="font-size:13px;color:#6b7280">மேம்பட்டது – உங்கள் சொந்த GitHub (விருப்பம்)</summary>
+  <p style="font-size:12px;color:#6b7280">உங்கள் வாடிக்கையாளர்களுக்கு நிகழ்ச்சி, விளம்பரம் அனுப்ப உங்கள் சொந்த GitHub repo இருந்தால் மட்டும் கொடுக்கவும்.</p>
+  <input id="brGo" value="${v("gho")}" placeholder="GitHub பயனர் பெயர்" style="width:100%;margin:4px 0 6px"><input id="brGr" value="${v("ghr")}" placeholder="repo பெயர் (எ.கா. jothidam-calendar)" style="width:100%;margin:4px 0 6px"></details>
+  <p id="brEr" style="color:#be123c;font-size:13px;margin:0 0 8px"></p>
+  <div style="display:flex;gap:8px"><button type="button" id="brSv" class="pri" style="flex:1">💾 சேமி</button>${SLB.name?'<button type="button" id="brCx" style="flex:0 0 auto">மூடு</button>':""}</div>
+  <p style="font-size:11px;color:#9ca3af;margin:12px 0 0;text-align:center">${CRT().replace(/[<>&]/g,"")}</p></div>`;
+  document.body.appendChild(d);const g=id=>d.querySelector("#"+id);if(g("brCx"))g("brCx").onclick=()=>d.remove();
+  g("brSv").onclick=()=>{const nm=g("brNm").value.trim(),ph=g("brPh").value.replace(/[^\d+]/g,"");if(!nm){g("brEr").textContent="நிலையப் பெயர் தேவை";return}if(ph.replace(/\D/g,"").length<10){g("brEr").textContent="கைபேசி எண் 10 இலக்கமாக இருக்க வேண்டும்";return}
+    const o={name:nm,trust:g("brTr").value.trim(),phone:ph,deity:g("brDe").value.trim(),inv:g("brIn").value.trim(),gho:g("brGo").value.trim(),ghr:g("brGr").value.trim()};
+    try{localStorage.setItem("slBrand",JSON.stringify(o))}catch(e){g("brEr").textContent="சேமிக்க இயலவில்லை";return}location.reload()}}
+function brHead(){brCfg();const t=document.getElementById("tName");if(t)t.textContent=cfg.name;document.title=(I18&&I18.on?trT(cfg.name):cfg.name)+" – "+(LANG==="en"?"Panchangam calendar":LANG==="te"?"పంచాంగ క్యాలెండర్":"பஞ்சாங்கக் காலண்டர்")}
+// ஒவ்வொரு போஸ்டர் / படம் / PDF கீழும் உரிமை வரி
+(function(){const P=HTMLCanvasElement.prototype,tb=P.toBlob,td=P.toDataURL;
+  function ext(cv){if(!CR_||cv.__crx||cv.width<480||cv.height<360)return cv;const W=cv.width,bh=Math.max(30,Math.round(W*0.034)),c2=document.createElement("canvas");c2.width=W;c2.height=cv.height+bh;c2.__crx=1;
+    const x=c2.getContext("2d");x.drawImage(cv,0,0);x.fillStyle="#1e1b4b";x.fillRect(0,cv.height,W,bh);x.fillStyle="#fde68a";x.textAlign="center";x.textBaseline="middle";x.font=`700 ${Math.round(bh*.48)}px "Noto Sans Tamil","Noto Sans Telugu",sans-serif`;x.fillText(CRT(),W/2,cv.height+bh/2+1,W-24);return c2}
+  P.toBlob=function(cb,...a){return tb.call(ext(this),cb,...a)};P.toDataURL=function(...a){return td.apply(ext(this),a)}})();
+function jpgDim(u){try{const k=u.indexOf(",")+1,b=atob(u.slice(k,k+120000));for(let i=2;i<b.length-9;){if(b.charCodeAt(i)!==0xFF){i++;continue}const m=b.charCodeAt(i+1);if(m===0xD8||m===0x01||(m>=0xD0&&m<=0xD7)){i+=2;continue}if(m>=0xC0&&m<=0xC3)return{h:(b.charCodeAt(i+5)<<8)|b.charCodeAt(i+6),w:(b.charCodeAt(i+7)<<8)|b.charCodeAt(i+8)};i+=2+((b.charCodeAt(i+2)<<8)|b.charCodeAt(i+3))}}catch(e){}return null}
+pdfFromJpegs=(f=>pages=>f(pages.map(p=>{if(p&&p.url&&/^data:image\/jpe?g/.test(p.url)){const d=jpgDim(p.url);if(d&&d.w&&d.h)return{...p,w:d.w,h:d.h}}return p})))(pdfFromJpegs);
+setTimeout(()=>{brHead();crBar();crSplash();setInterval(()=>{crBar();const t=document.getElementById("tName");if(t&&t.textContent!==cfg.name&&!(I18&&I18.on))t.textContent=cfg.name},2500);addEventListener("resize",crBar)},0);
 setTimeout(appUpdCheck,2500);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")appUpdCheck()});
 $("#appUp").onclick=async()=>{const f=$("#appFile").files[0];if(!f)return toast("முதலில் கோப்பைத் தேர்வு செய்யவும்");if(!NV.pw)return toast("நிர்வாகியாக உள்நுழையவும்");
   const h=await f.text();const b=buildOf(h);if(!b||!/<html/i.test(h))return toast("இது காலண்டர் ஆப் கோப்பு இல்லை");
-  appStat("ஏற்றப்படுகிறது…");try{await ghPutText(GH.r,"app.html",h,await ghSha(GH.r,"app.html"),"ஆப் வடிவமைப்பு "+b);try{localStorage.setItem("appHtml",h)}catch(e){}
+  appStat("ஏற்றப்படுகிறது…");if(new RegExp("const SELL"+"_ED=").test(h)){try{await ghPutText(GH.r,"sell/app.html",h,await ghSha(GH.r,"sell/app.html"),"விற்பனைப் பதிப்பு "+b);appStat("✓ விற்பனைப் பதிப்பு ஏற்றப்பட்டது – மென்பொருள் வாங்கிய ஜோதிடர்கள் ஆப் தானாக மாறும். உங்கள் ஆப் மாறாது.")}catch(e){appStat("ஏற்ற இயலவில்லை: "+(e.message||e))}return}try{await ghPutText(GH.r,"app.html",h,await ghSha(GH.r,"app.html"),"ஆப் வடிவமைப்பு "+b);try{localStorage.setItem("appHtml",h)}catch(e){}
     appStat("✓ ஏற்றப்பட்டது. எல்லோருடைய ஆப்பும் அடுத்த முறை திறக்கும்போது தானாக மாறும்.");toast("ஆப் அப்டேட் எல்லோருக்கும் அனுப்பப்பட்டது ✓")}
   catch(e){appStat("✗ ஏற்ற இயலவில்லை: "+e.message);toast("ஏற்ற இயலவில்லை")}};
 
